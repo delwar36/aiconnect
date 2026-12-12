@@ -5,12 +5,13 @@
 // before the first text, and counts nothing yet, since the wallet reports usage once the answer ends. A tool result
 // carries its text and its images.
 
-import { dataUrl, encodeBase64Text, resultText, textOf } from '../chatContent.ts';
+import { dataUrl, encodeBase64Text, textOf } from '../chatContent.ts';
 import type {
   ChatMessage, ChatResponse, ContentPart, FinishReason, JsonSchema, ToolCall, ToolChoice, ToolDefinition,
   ToolResultPart, Usage,
 } from '../types.ts';
 import { toolError } from '../toolError.ts';
+import { toolResultText } from '../toolResults.ts';
 import type { WalletRequestError } from '../walletProvider.ts';
 import type { EventWriter } from './eventStream.ts';
 import type { WalletAnswer } from './walletAnswer.ts';
@@ -122,7 +123,7 @@ function failedResult(result: string | ToolResultPart[]): string | ToolResultPar
   if (typeof result === 'string') {
     return toolError(result);
   }
-  return [{ type: 'text', text: toolError(resultText(result)) }, ...result.filter((part) => part.type === 'image')];
+  return [{ type: 'text', text: toolError(toolResultText(result)) }, ...result.filter((part) => part.type === 'image')];
 }
 
 // A user turn carries the results of the previous tool calls first, then what the user wrote.
