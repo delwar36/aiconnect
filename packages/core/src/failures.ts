@@ -91,8 +91,9 @@ export function failureCodeOf(error: unknown): WalletFailureCode | null {
 // The codes the plan gateway and the providers give their refusals that name a failure more precisely than
 // its status. A 400 covers many refusals, so only a code tells an invalid key from other bad requests: OpenAI's
 // `invalid_api_key`, which providers that copy its codes give too, and Google's reason `API_KEY_INVALID`.
-// OpenRouter numbers its codes with the status, so a 403 that a budget stopped is told from other 403s by its
-// `limit_source`: the key's own limit, or one its workspace or a guardrail sets.
+// OpenRouter numbers its codes with the status, so a 402 or a 403 that a budget stopped is told from other
+// refusals by its `limit_source`: the key's own limit, one its workspace or a guardrail sets, or the in flight
+// budget, whose 402 is temporary and carries Retry-After, so it reads as a limit reached for now.
 const PROVIDER_CODES: Record<string, WalletFailureCode> = {
   plan_inactive: 'plan_inactive',
   plan_budget_spent: 'plan_budget_spent',
@@ -110,6 +111,7 @@ const PROVIDER_CODES: Record<string, WalletFailureCode> = {
   openrouter_key_limit: 'account_limit',
   openrouter_workspace_budget: 'account_limit',
   openrouter_guardrail_budget: 'account_limit',
+  openrouter_in_flight_budget: 'account_limit',
 };
 
 const PAYMENT_REQUIRED = 402;

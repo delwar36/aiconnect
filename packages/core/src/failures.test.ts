@@ -32,6 +32,7 @@ test('an account\'s refusal is named by its provider\'s code, then its status', 
   for (const budget of ['openrouter_key_limit', 'openrouter_workspace_budget', 'openrouter_guardrail_budget']) {
     assert.equal(refusalCodeOf(403, budget), 'account_limit');
   }
+  assert.equal(refusalCodeOf(402, 'openrouter_in_flight_budget'), 'account_limit');
   const byStatus: [number | undefined, string][] = [
     [undefined, 'provider_unreachable'], [401, 'account_signed_out'], [403, 'provider_refused'],
     [402, 'account_no_credit'], [413, 'conversation_too_long'], [429, 'account_limit'], [503, 'provider_down'],
